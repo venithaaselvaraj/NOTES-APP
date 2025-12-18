@@ -8,6 +8,7 @@ function CreateNotes() {
   const [note, setNote] = useState({
     title: " ",
     content: " ",
+    category: "General",
     date: " ",
 
   })
@@ -24,9 +25,9 @@ function CreateNotes() {
     try {
       const token = localStorage.getItem('tokenStore')
       if(token){
-        const {title,content,date} = note;
+        const {title,content,category,date} = note;
         const newNote = {
-          title,content, date
+          title,content,category, date
         }
 
         await axios.post('/api/notes',newNote,{
@@ -62,6 +63,19 @@ function CreateNotes() {
             value={note.content} required
             onChange={onChaneInput}
           ></textarea>
+        </div>
+
+        <div className="row">
+          <label htmlFor="category">Category</label>
+          <select id='category' name="category"
+            value={note.category} onChange={onChaneInput}
+          >
+            <option value="General">General</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Ideas">Ideas</option>
+            <option value="Reminders">Reminders</option>
+          </select>
         </div>
 
         <label htmlFor="date">Date:{note.date}</label>

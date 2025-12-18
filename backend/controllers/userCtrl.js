@@ -26,6 +26,7 @@ const userCtrl = {
             res.json({ msg: "signup sucessfull" })
 
         } catch (err) {
+            console.log(err.message)
             return res.status(500).json({ msg: err.message })
 
         }
@@ -48,6 +49,7 @@ const userCtrl = {
             // res.json({ msg: "login a user" })
 
         } catch (err) {
+            console.log(err.message)
             res.status(500).json({ msg: err.message })
 
         }
@@ -70,6 +72,15 @@ const userCtrl = {
         } catch (err) {
             res.status(400).json({msg:err.message})
             
+        }
+    },
+    getAllUsers: async (req, res) => {
+        try {
+            const users = await Users.find()
+            res.json(users)
+        } catch (err) {
+            console.log(err.message)
+            res.status(500).json({msg: err.message})
         }
     }
 

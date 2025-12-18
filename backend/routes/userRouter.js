@@ -11,4 +11,7 @@ router.post('/login',userCtrl.loginUser)
 //verify Token
 router.get('/verify',userCtrl.verifiedToken)
 
+//get all users
+router.get('/all', userCtrl.getAllUsers)
+
 module.exports=router

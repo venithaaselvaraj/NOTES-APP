@@ -9,6 +9,7 @@ function EditNote() {
   const [note, setNote] = useState({
     title: " ",
     content: " ",
+    category: "General",
     date: " ",
     id: " "
 
@@ -26,6 +27,7 @@ function EditNote() {
      setNote({
       title: res.data.title,
       content : res.data.content,
+      category: res.data.category || 'General',
       date: new Date(res.data.date).toLocaleDateString() ,
       id:res.data._id
      })
@@ -46,9 +48,9 @@ function EditNote() {
     try {
       const token = localStorage.getItem('tokenStore')
       if (token) {
-        const { title, content, date,id } = note;
+        const { title, content, category, date,id } = note;
         const newNote = {
-          title, content, date
+          title, content, category, date
         }
 
         await axios.put(`/api/notes/${id}`, newNote, {
@@ -85,6 +87,19 @@ function EditNote() {
             value={note.content} required
             onChange={onChaneInput}
           />
+        </div>
+
+        <div className="row">
+          <label htmlFor="category">Category</label>
+          <select id='category' name="category"
+            value={note.category} onChange={onChaneInput}
+          >
+            <option value="General">General</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Ideas">Ideas</option>
+            <option value="Reminders">Reminders</option>
+          </select>
         </div>
 
         <label htmlFor="date">Date:{note.date}</label>

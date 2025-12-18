@@ -16,11 +16,12 @@ const noteCtrl = {
     },
     createNote: async(req,res)=>{
         try {
-            const {title,content,date} = req.body;
+            const {title,content,category,date} = req.body;
            
             const newNote = new Notes({
                 title,
                 content,
+                category: category || 'General',
                 date,
                 user_id:req.user.id,
                 name:req.user.name
@@ -48,10 +49,11 @@ const noteCtrl = {
     },
     updateNote: async(req,res)=>{
         try {
-            const {title, content, date} =req.body;
+            const {title, content, category, date} =req.body;
             await Notes.findByIdAndUpdate({_id:req.params.id},{
                 title,
                 content,
+                category: category || 'General',
                 date
             }) 
             res.json({msg:"Notes has been updated"})

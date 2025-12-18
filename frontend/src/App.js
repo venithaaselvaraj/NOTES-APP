@@ -7,6 +7,7 @@ import './App.css';
 
 function App() {
   const [isLogin, setIsLogin] = useState(false)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const checkLogin = async () => {
@@ -20,9 +21,14 @@ function App() {
       } else {
         setIsLogin(false)
       }
+      setLoading(false)
     }
     checkLogin()
   },[])
+
+  if (loading) {
+    return <div className="loading">Loading...</div>
+  }
 
   return (
     <div className="App">

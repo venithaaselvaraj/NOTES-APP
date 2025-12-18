@@ -19,10 +19,13 @@ app.use('/api/notes',nodeRouter)
 
 //connection
 const URI = process.env.DATABASE
-mongoose.connect(URI,err=>{
-    if(err) throw err;
-    console.log('connecte to mongodb')
-
+mongoose.connect(URI).then(() => {
+    console.log('connected to mongodb')
+    //listen server
+    const PORT = process.env.PORT
+    app.listen(PORT,()=>console.log(`server is listining on port ${PORT}` ))
+}).catch(err => {
+    console.log(err)
 })
 
 
@@ -34,8 +37,5 @@ if(process.env.NODE_ENV === 'production'){
 }
 
 
-//listen server
-const PORT = process.env.PORT
-app.listen(PORT,()=>console.log(`server is listining on port ${PORT}` ))
 
 
